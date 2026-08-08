@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskify - Modern Task Management</title>
+    <meta name="description" content="Manage your tasks with elegance and ease.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- Auth Section -->
+    <section id="auth-section" class="section active">
+        <div class="glass-panel auth-panel">
+            <div class="auth-header">
+                <h2>Welcome to Taskify</h2>
+                <p>Manage your life efficiently</p>
+            </div>
+            
+            <div class="auth-toggle">
+                <button id="toggle-login" class="active">Login</button>
+                <button id="toggle-register">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active">
+                <div class="input-group">
+                    <i class="ri-user-line"></i>
+                    <input type="text" id="login-username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <i class="ri-lock-password-line"></i>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-primary"><span>Login</span> <i class="ri-arrow-right-line"></i></button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form">
+                <div class="input-group">
+                    <i class="ri-user-add-line"></i>
+                    <input type="text" id="register-username" placeholder="Choose a Username" required>
+                </div>
+                <div class="input-group">
+                    <i class="ri-lock-password-line"></i>
+                    <input type="password" id="register-password" placeholder="Create a Password" required>
+                </div>
+                <button type="submit" class="btn-primary"><span>Register</span> <i class="ri-user-add-fill"></i></button>
+            </form>
+        </div>
+        
+        <!-- Decoration Elements -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard-section" class="section">
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <i class="ri-checkbox-multiple-fill"></i>
+                <h2>Taskify</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-filter="all">
+                    <i class="ri-layout-grid-line"></i> All Tasks
+                </a>
+                <a href="#" class="nav-item" data-filter="todo">
+                    <i class="ri-todo-line"></i> To Do
+                </a>
+                <a href="#" class="nav-item" data-filter="in_progress">
+                    <i class="ri-loader-4-line"></i> In Progress
+                </a>
+                <a href="#" class="nav-item" data-filter="done">
+                    <i class="ri-check-double-line"></i> Completed
+                </a>
+            </nav>
+
+            <div class="user-info">
+                <div class="avatar" id="user-avatar">U</div>
+                <span id="display-username">User</span>
+                <button id="logout-btn" title="Logout"><i class="ri-logout-box-r-line"></i></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class="ri-search-line"></i>
+                    <input type="text" id="search-input" placeholder="Search tasks...">
+                </div>
+                <button id="add-task-btn" class="btn-primary glow"><i class="ri-add-line"></i> New Task</button>
+            </header>
+
+            <div class="tasks-container" id="tasks-container">
+                <!-- Task Cards will be injected here -->
+            </div>
+        </main>
+        
+        <div class="blob blob-3"></div>
+    </section>
+
+    <!-- Task Modal -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Task</h3>
+                <button class="close-btn" id="close-modal"><i class="ri-close-line"></i></button>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <div class="input-group">
+                    <input type="text" id="task-title" placeholder="Task Title (e.g. Design Landing Page)" required>
+                </div>
+                <div class="input-group">
+                    <textarea id="task-desc" placeholder="Details and notes... (Optional)" rows="4"></textarea>
+                </div>
+                <div class="status-selector">
+                    <label>Status:</label>
+                    <div class="radio-group">
+                        <input type="radio" id="status-todo" name="task-status" value="todo" checked>
+                        <label for="status-todo" class="status-badge todo">To Do</label>
+
+                        <input type="radio" id="status-in-progress" name="task-status" value="in_progress">
+                        <label for="status-in-progress" class="status-badge in_progress">In Progress</label>
+
+                        <input type="radio" id="status-done" name="task-status" value="done">
+                        <label for="status-done" class="status-badge done">Done</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary w-full">Save Task</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content glass-panel small-modal">
+            <i class="ri-alert-line warning-icon"></i>
+            <h3>Delete Task?</h3>
+            <p>This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="cancel-delete" class="btn-secondary">Cancel</button>
+                <button id="confirm-delete" class="btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
